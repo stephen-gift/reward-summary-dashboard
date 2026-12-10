@@ -1,5 +1,5 @@
-import MobileNav from "./MobileNav";
-import NavItem from "./NavItem";
-import SidebarContent from "./Sidebar";
+import BottomNav from "./BottomNav";
+import Sidebar from "./Sidebar";
+import TopBar from "./TopBar";
 
-export { MobileNav, NavItem, SidebarContent };
+export { BottomNav, Sidebar, TopBar };

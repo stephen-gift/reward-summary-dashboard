@@ -1,9 +1,5 @@
-import { HomePageContainer } from "@/container";
+import Overview from "@/components/Overview/Overview";
 
-export default function Home() {
-  return (
-    <>
-      <HomePageContainer />
-    </>
-  );
+export default function OverviewPage() {
+  return <Overview />;
 }

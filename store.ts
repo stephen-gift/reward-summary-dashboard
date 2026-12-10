@@ -1,208 +1,177 @@
-import { CashbackData, processBookings } from "@/utils/cashbackUtils";
 import { create } from "zustand";
-import { persist, createJSONStorage } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { offerById } from "@/data/offers";
+import { DAY_MS, addDays, quote, toISODate } from "@/utils/rewards";
 
-export interface Booking {
+export type PaymentInfo =
+  | { method: "card"; brand: string; last4: string }
+  | { method: "transfer"; bank: string }
+  | { method: "cashback" };
+
+/** A paid booking made through the app. */
+export interface Order {
   id: string;
-  transactionDate: string;
-  totalBookingAmount: string;
-  bookingDetails: string;
+  /** Shown to the user, e.g. BK-7KQ2ZD. */
+  ref: string;
+  offerId: string;
+  title: string;
+  merchant: string;
   category: string;
+  location: string;
+  unit: string;
+  dateLabel: string;
+  quantity: number;
+  /** Stay, flight or event date (YYYY-MM-DD). */
+  serviceDate: string;
+  unitPrice: number;
+  subtotal: number;
+  discount: number;
+  promoCode?: string;
+  cashbackApplied: number;
+  fee: number;
+  /** What the card or transfer was charged. */
+  charged: number;
+  cashbackRate: number;
+  cashback: number;
+  payment: PaymentInfo;
+  createdAt: string;
+  status: "confirmed" | "cancelled";
+  cancelledAt?: string;
 }
 
-export interface Stats {
-  totalCashback: number;
-  accountBalance: number;
-  totalExpenses: number;
-  bookingsCount: number;
-}
-
-export interface Withdrawal {
+export interface BankAccount {
   id: string;
-  date: string;
+  bankName: string;
+  accountNumber: string;
+  accountName: string;
+}
+
+/** Cashback sent to a bank account. */
+export interface Payout {
+  id: string;
+  ref: string;
   amount: number;
-  method: string;
+  bankName: string;
+  accountNumber: string;
+  accountName: string;
+  createdAt: string;
 }
 
-export interface StoreState {
-  bookings: Booking[];
-  stats: Stats;
-  withdrawableCashback: number;
-  withdrawalHistory: Withdrawal[];
-  generateStats: () => void;
-  setCashback: (cashback: number) => void;
-  addBooking: (booking: Booking) => void;
-  removeBooking: (id: string) => void;
-  updateBooking: (updatedBooking: Booking) => void;
-  filterByCategory: (category: string) => Booking[];
-  processBookings: () => {
-    cashbackData: CashbackData[];
-    transformedData: { date: string; amount: number }[];
+interface AppState {
+  orders: Order[];
+  payouts: Payout[];
+  accounts: BankAccount[];
+  goal: number;
+  guideDismissed: boolean;
+  /** Demo only: days the app's clock has been moved forward. */
+  clockOffsetDays: number;
+
+  placeOrder: (order: Order) => void;
+  cancelOrder: (id: string, at: string) => void;
+  requestPayout: (payout: Payout) => void;
+  addAccount: (account: BankAccount) => void;
+  removeAccount: (id: string) => void;
+  setGoal: (goal: number) => void;
+  setGuideDismissed: (dismissed: boolean) => void;
+  advanceClock: (days: number) => void;
+  reset: () => void;
+}
+
+/** Builds a seed order from the catalogue, booked `bookedDaysAgo` with the service `serviceInDays` from today. */
+function seedOrder(
+  n: number,
+  offerId: string,
+  quantity: number,
+  bookedDaysAgo: number,
+  serviceInDays: number,
+  payment: PaymentInfo
+): Order {
+  const offer = offerById(offerId)!;
+  const today = toISODate(new Date());
+  const q = quote({ price: offer.price, quantity, rate: offer.cashbackRate });
+  return {
+    id: `ord-seed-${n}`,
+    ref: `BK-SEED${String(n).padStart(2, "0")}`,
+    offerId,
+    title: offer.title,
+    merchant: offer.merchant,
+    category: offer.category,
+    location: offer.location,
+    unit: offer.unit,
+    dateLabel: offer.dateLabel,
+    quantity,
+    serviceDate: addDays(today, serviceInDays),
+    unitPrice: offer.price,
+    subtotal: q.subtotal,
+    discount: 0,
+    cashbackApplied: 0,
+    fee: q.fee,
+    charged: q.total,
+    cashbackRate: offer.cashbackRate,
+    cashback: q.cashback,
+    payment,
+    createdAt: new Date(Date.now() - bookedDaysAgo * DAY_MS).toISOString(),
+    status: "confirmed",
   };
-  getCashback: () => number;
-  getBalance: () => number;
-  getBookingsCount: () => number;
-  setWithdrawableCashback: (amount: number) => void;
-  updateWithdrawableCashback: () => void;
-  addWithdrawal: (withdrawal: Withdrawal) => void;
-  initializeStore: () => void;
 }
 
-export const useBookingsStore = create<StoreState>()(
+const visa = { method: "card", brand: "Visa", last4: "4081" } as const;
+const master = { method: "card", brand: "Mastercard", last4: "8381" } as const;
+const transfer = { method: "transfer", bank: "Wema Bank" } as const;
+
+const initial = () => ({
+  orders: [
+    seedOrder(1, "harbour-point-deluxe", 2, 150, -140, visa),
+    seedOrder(2, "westair-accra", 1, 120, -100, transfer),
+    seedOrder(3, "oasis-spa-day", 2, 95, -90, master),
+    seedOrder(4, "eko-live-vip", 2, 70, -60, visa),
+    seedOrder(5, "lakeside-golf", 1, 55, -50, visa),
+    seedOrder(6, "ember-salt-tasting", 4, 40, -38, transfer),
+    seedOrder(7, "coastline-villa", 3, 30, -20, master),
+    seedOrder(8, "cityride-airport", 2, 25, -22, visa),
+    seedOrder(9, "stadium-premium", 3, 14, -2, visa),
+    seedOrder(10, "screenhouse-premiere", 1, 5, -1, master),
+    seedOrder(11, "skyroute-abuja", 2, 3, 12, visa),
+    seedOrder(12, "greenhill-retreat", 1, 1, 25, transfer),
+  ],
+  payouts: [
+    {
+      id: "pay-seed-1",
+      ref: "PO-SEED01",
+      amount: 30000,
+      bankName: "GTBank",
+      accountNumber: "0123456789",
+      accountName: "JUSTINA CLARK",
+      createdAt: new Date(Date.now() - 45 * DAY_MS).toISOString(),
+    },
+  ] as Payout[],
+  accounts: [{ id: "acct-seed-1", bankName: "GTBank", accountNumber: "0123456789", accountName: "JUSTINA CLARK" }] as BankAccount[],
+  goal: 100000,
+  guideDismissed: false,
+  clockOffsetDays: 0,
+});
+
+export const useAppStore = create<AppState>()(
   persist(
-    (set, get) => ({
-      bookings: [
-        {
-          id: "12345",
-          transactionDate: "2024-09-01",
-          totalBookingAmount: "10000.00",
-          bookingDetails: "Hotel Stay",
-          category: "Travel",
-        },
-        {
-          id: "99001",
-          transactionDate: "2024-01-05",
-          totalBookingAmount: "9000.00",
-          bookingDetails: "Golf Club Membership",
-          category: "Sports",
-        },
-        {
-          id: "12332",
-          transactionDate: "2023-12-20",
-          totalBookingAmount: "6000.00",
-          bookingDetails: "Ski Resort",
-          category: "Sports",
-        },
-      ],
-      stats: {
-        totalCashback: 0,
-        accountBalance: 0,
-        totalExpenses: 0,
-        bookingsCount: 0,
-      },
-      withdrawableCashback: 0,
-      withdrawalHistory: [],
-      generateStats: () => {
-        const bookings = get().bookings;
-        const totalExpenses = bookings.reduce((sum, booking) => {
-          const amount =
-            typeof booking.totalBookingAmount === "string"
-              ? parseFloat(booking.totalBookingAmount.replace(/,/g, ""))
-              : booking.totalBookingAmount || 0;
-
-          return sum + amount;
-        }, 0);
-
-        const totalCashback = totalExpenses * 0.015;
-        const bookingsCount = bookings.length;
-
-        const accountBalance = totalCashback;
-
-        set({
-          stats: {
-            totalCashback,
-            accountBalance,
-            totalExpenses,
-            bookingsCount,
-          },
-        });
-      },
-      setCashback: (cashback: number) => {
-        const { stats } = get();
-        set({
-          stats: {
-            ...stats,
-            totalCashback: cashback,
-          },
-        });
-      },
-      addBooking: (booking: Booking) => {
-        set((state) => ({
-          bookings: [...state.bookings, booking],
-        }));
-        get().generateStats();
-      },
-      removeBooking: (id: string) => {
-        set((state) => ({
-          bookings: state.bookings.filter((booking) => booking.id !== id),
-        }));
-        get().generateStats();
-      },
-      updateBooking: (updatedBooking: Booking) => {
-        set((state) => ({
-          bookings: state.bookings.map((booking) =>
-            booking.id === updatedBooking.id ? updatedBooking : booking
-          ),
-        }));
-        get().generateStats();
-      },
-
-      filterByCategory: (category: string) => {
-        return get().bookings.filter(
-          (booking) => booking.category === category
-        );
-      },
-      processBookings: () => {
-        return processBookings(get().bookings);
-      },
-      getCashback: () => get().stats.totalCashback,
-      getBalance: () => get().stats.accountBalance,
-      getBookingsCount: () => get().stats.bookingsCount,
-      setWithdrawableCashback: (amount: number) => {
-        set({ withdrawableCashback: amount });
-      },
-      updateWithdrawableCashback: () => {
-        const { stats } = get();
-        set({
-          withdrawableCashback: stats.totalCashback,
-        });
-      },
-      addWithdrawal: (withdrawal: Withdrawal) => {
-        set((state) => ({
-          withdrawalHistory: [...state.withdrawalHistory, withdrawal],
-        }));
-      },
-
-      initializeStore: () => {
-        set({
-          bookings: [
-            {
-              id: "12345",
-              transactionDate: "2024-09-01",
-              totalBookingAmount: "10000.00",
-              bookingDetails: "Hotel Stay",
-              category: "Travel",
-            },
-            {
-              id: "99001",
-              transactionDate: "2024-01-05",
-              totalBookingAmount: "9000.00",
-              bookingDetails: "Golf Club Membership",
-              category: "Sports",
-            },
-            {
-              id: "12332",
-              transactionDate: "2023-12-20",
-              totalBookingAmount: "6000.00",
-              bookingDetails: "Ski Resort",
-              category: "Sports",
-            },
-          ],
-          stats: {
-            totalCashback: 0,
-            accountBalance: 0,
-            totalExpenses: 0,
-            bookingsCount: 0,
-          },
-          withdrawableCashback: 0,
-          withdrawalHistory: [],
-        });
-        get().generateStats();
-      },
+    (set) => ({
+      ...initial(),
+      placeOrder: (order) => set((s) => ({ orders: [order, ...s.orders] })),
+      cancelOrder: (id, at) =>
+        set((s) => ({ orders: s.orders.map((o) => (o.id === id ? { ...o, status: "cancelled", cancelledAt: at } : o)) })),
+      requestPayout: (payout) => set((s) => ({ payouts: [payout, ...s.payouts] })),
+      addAccount: (account) => set((s) => ({ accounts: [...s.accounts, account] })),
+      removeAccount: (id) => set((s) => ({ accounts: s.accounts.filter((a) => a.id !== id) })),
+      setGoal: (goal) => set({ goal }),
+      setGuideDismissed: (guideDismissed) => set({ guideDismissed }),
+      advanceClock: (days) => set((s) => ({ clockOffsetDays: s.clockOffsetDays + days })),
+      reset: () => set(initial()),
     }),
     {
       name: "app-storage",
+      version: 4,
       storage: createJSONStorage(() => localStorage),
+      // Earlier versions stored hand-entered bookings; start everyone on the new checkout data.
+      migrate: () => initial() as unknown as AppState,
     }
   )
 );
