@@ -28,7 +28,7 @@ const DemoControls = () => {
   const { skipAhead, reset } = useDemoActions();
 
   return (
-    <Box p={4} borderRadius="xl" bg="surface.subtle">
+    <Box data-tour="demo" p={4} borderRadius="xl" bg="surface.subtle">
       <Text fontSize="sm" fontWeight={600}>
         Demo controls
       </Text>

@@ -14,6 +14,7 @@ const BalanceHero = () => {
 
   return (
     <Box
+      data-tour="balance"
       pos="relative"
       overflow="hidden"
       bg="hero.bg"

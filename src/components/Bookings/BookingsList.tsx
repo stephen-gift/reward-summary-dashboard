@@ -104,7 +104,7 @@ const BookingsList = () => {
           )}
         </Box>
       ) : (
-        <Box mx={{ base: -2, md: -3 }}>
+        <Box data-tour="bookings" mx={{ base: -2, md: -3 }}>
           {rows.slice(0, visible).map((o) => {
             const state = orderState(o, today);
             const cb = cashbackState(o, today);

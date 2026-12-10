@@ -17,12 +17,11 @@ import {
   useColorMode,
 } from "@chakra-ui/react";
 import { FiFastForward, FiHelpCircle, FiMoon, FiRotateCcw, FiSun } from "react-icons/fi";
-import { useRouter } from "next/navigation";
 import NextLink from "next/link";
 import { useSection } from "@/hooks/useSection";
 import { useHydrated } from "@/hooks/useHydrated";
 import { formatMoney } from "@/utils/formatAmount";
-import { useAppStore } from "../../../store";
+import { useTour } from "../Guide/Tour";
 import { useWallet } from "@/hooks/useWallet";
 import { useDemoActions } from "./DemoControls";
 import { Logo } from "../Logo";
@@ -32,9 +31,8 @@ const TopBar = () => {
   const active = useSection();
   const { colorMode, toggleColorMode } = useColorMode();
   const { available } = useWallet();
-  const setGuideDismissed = useAppStore((s) => s.setGuideDismissed);
+  const startTour = useTour((s) => s.go);
   const demo = useDemoActions();
-  const router = useRouter();
   const hydrated = useHydrated();
 
   return (
@@ -97,7 +95,7 @@ const TopBar = () => {
           />
 
           <Menu placement="bottom-end">
-            <MenuButton aria-label="Account" borderRadius="full" _focusVisible={{ boxShadow: "0 0 0 3px var(--chakra-colors-brand-300)" }}>
+            <MenuButton data-tour="account" aria-label="Account" borderRadius="full" _focusVisible={{ boxShadow: "0 0 0 3px var(--chakra-colors-brand-300)" }}>
               <Avatar size="sm" name="Justina Clark" bg="brand.600" color="white" />
             </MenuButton>
             <MenuList minW="220px">
@@ -112,12 +110,9 @@ const TopBar = () => {
               <MenuDivider borderColor="line" />
               <MenuItem
                 icon={<FiHelpCircle />}
-                onClick={() => {
-                  setGuideDismissed(false);
-                  router.push("/");
-                }}
+                onClick={() => startTour(0)}
               >
-                How it works
+                Take the tour
               </MenuItem>
               <MenuDivider borderColor="line" />
               <MenuItem icon={<FiFastForward />} onClick={demo.skipAhead}>

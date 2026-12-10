@@ -4,7 +4,6 @@ import { Box, Button, Flex, Grid, GridItem, SimpleGrid, Stack, Text } from "@cha
 import NextLink from "next/link";
 import { useState } from "react";
 import { FiArrowRight } from "react-icons/fi";
-import HowItWorks from "@/components/Guide/HowItWorks";
 import { OfferCard } from "@/components/Explore/OfferCard";
 import { OFFERS } from "@/data/offers";
 import { useNow } from "@/hooks/useNow";
@@ -29,7 +28,6 @@ const Overview = () => {
 
   return (
     <Stack spacing={{ base: 4, md: 5 }}>
-      <HowItWorks />
       <BalanceHero />
 
       <Grid templateColumns={{ base: "1fr", lg: "repeat(2, minmax(0, 1fr))" }} gap={{ base: 4, md: 5 }}>

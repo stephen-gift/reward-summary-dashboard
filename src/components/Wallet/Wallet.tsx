@@ -137,7 +137,7 @@ const Wallet = () => {
 
       <Grid templateColumns={{ base: "1fr", lg: "minmax(0, 1.4fr) minmax(0, 1fr)" }} gap={{ base: 4, md: 5 }} alignItems="start">
         {/* ---------- Cash out ---------- */}
-        <Panel title="Cash out to your bank" description="Free, and usually arrives within minutes.">
+        <Panel data-tour="cashout" title="Cash out to your bank" description="Free, and usually arrives within minutes.">
           {lastPayout && (
             <Flex mb={5} p={4} borderRadius="xl" bg="accent.subtle" gap={3} align="center" role="status" aria-live="polite">
               {payoutState(lastPayout, nowMs) === "processing" ? <Spinner size="sm" color="accent" /> : <Icon as={FiCheck} color="accent" />}

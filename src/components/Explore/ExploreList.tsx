@@ -66,7 +66,7 @@ const ExploreList = () => {
           </Text>
         </Box>
       ) : (
-        <SimpleGrid columns={{ base: 1, sm: 2, xl: 3 }} spacing={{ base: 3, md: 4 }}>
+        <SimpleGrid data-tour="deals" columns={{ base: 1, sm: 2, xl: 3 }} spacing={{ base: 3, md: 4 }}>
           {offers.map((o) => (
             <OfferCard key={o.id} offer={o} />
           ))}

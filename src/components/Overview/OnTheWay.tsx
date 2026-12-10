@@ -20,7 +20,7 @@ const OnTheWay = () => {
     .slice(0, 5);
 
   return (
-    <Panel title="Cashback on the way" description="Pending until a few days after each booking.">
+    <Panel data-tour="on-the-way" title="Cashback on the way" description="Pending until a few days after each booking.">
       {pending.length === 0 ? (
         <Box textAlign="center" py={6}>
           <Text fontSize="sm" color="muted" mb={3}>

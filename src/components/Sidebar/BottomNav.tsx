@@ -50,6 +50,7 @@ const BottomNav = () => {
               key={tab.href}
               as={NextLink}
               href={tab.href}
+              data-tour={`nav${tab.href}`}
               aria-current={isActive ? "page" : undefined}
               aria-label={tab.label}
               pos="relative"

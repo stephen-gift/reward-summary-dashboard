@@ -7,6 +7,7 @@ import { useHydrated } from "@/hooks/useHydrated";
 import { useSection } from "@/hooks/useSection";
 import { LayoutProps } from "@/types/layoutProps";
 import { BottomNav, Sidebar, TopBar } from "../Sidebar";
+import Tour from "../Guide/Tour";
 
 /**
  * The app shell, shared by every page: sidebar on desktop, floating pill nav on
@@ -53,6 +54,7 @@ const Layout = ({ children }: LayoutProps) => {
         </Box>
       </Box>
       <BottomNav />
+      <Tour />
     </Box>
   );
 };
