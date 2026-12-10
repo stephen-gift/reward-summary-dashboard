@@ -121,7 +121,7 @@ const BookingsList = () => {
                 _hover={{ bg: "surface.hover" }}
                 _focusVisible={{ boxShadow: "0 0 0 2px var(--chakra-colors-brand-300)", outline: "none" }}
               >
-                <OfferArt category={o.category} size="sm" />
+                <OfferArt category={o.category} offerId={o.offerId} size="sm" />
                 <Box flex={1} minW={0}>
                   <Flex align="center" gap={2}>
                     <Text fontWeight={600} fontSize="sm" noOfLines={1}>

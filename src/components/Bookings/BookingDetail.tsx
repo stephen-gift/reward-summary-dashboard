@@ -126,7 +126,7 @@ const BookingDetail = ({ id }: { id: string }) => {
         <Stack spacing={{ base: 4, md: 5 }}>
           <Panel>
             <Flex gap={4} align="center">
-              <OfferArt category={order.category} size="sm" w={14} h={14} />
+              <OfferArt category={order.category} offerId={order.offerId} size="sm" w={14} h={14} />
               <Box minW={0} flex={1}>
                 <Text fontSize="sm" color="muted" noOfLines={1}>
                   {order.merchant} · {order.location}

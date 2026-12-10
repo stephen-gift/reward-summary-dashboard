@@ -22,7 +22,7 @@ export const OfferCard = ({ offer }: { offer: Offer }) => (
     _focusVisible={{ boxShadow: "0 0 0 3px var(--chakra-colors-brand-300)", outline: "none" }}
   >
     <Box pos="relative">
-      <OfferArt category={offer.category} />
+      <OfferArt category={offer.category} offerId={offer.id} />
       <Box pos="absolute" top={2.5} left={2.5} px={2.5} py={1} borderRadius="full" bg="hero.bg" color="lime.400" fontSize="xs" fontWeight={700}>
         {formatPercent(offer.cashbackRate)} cashback
       </Box>

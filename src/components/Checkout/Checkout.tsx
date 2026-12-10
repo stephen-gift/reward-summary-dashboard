@@ -546,7 +546,7 @@ const Checkout = () => {
         {/* ---------- Summary ---------- */}
         <Panel title="Your booking" order={{ base: 1, lg: 2 }} pos={{ lg: "sticky" }} top={{ lg: "96px" }}>
           <Flex gap={3} mb={4}>
-            <OfferArt category={offer.category} size="sm" />
+            <OfferArt category={offer.category} offerId={offer.id} size="sm" />
             <Box minW={0}>
               <Text fontWeight={650} noOfLines={1}>
                 {offer.title}

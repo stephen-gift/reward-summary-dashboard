@@ -45,7 +45,7 @@ const OnTheWay = () => {
               borderColor="line"
               _hover={{ opacity: 0.8 }}
             >
-              <OfferArt category={o.category} size="sm" />
+              <OfferArt category={o.category} offerId={o.offerId} size="sm" />
               <Box flex={1} minW={0}>
                 <Text fontSize="sm" fontWeight={600} noOfLines={1}>
                   {o.title}

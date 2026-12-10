@@ -2,8 +2,15 @@
  * Demo catalogue. Merchants are made up; prices are in naira.
  * Each merchant pays a different cashback rate, as on real cashback platforms.
  */
+/** A photo in public/images/offers. */
+export interface OfferPhoto {
+  src: string;
+  alt: string;
+}
+
 export interface Offer {
   id: string;
+  photo: OfferPhoto;
   title: string;
   merchant: string;
   category: "Travel" | "Transport" | "Entertainment" | "Food" | "Wellness" | "Sports";
@@ -25,6 +32,7 @@ export interface Offer {
 export const OFFERS: Offer[] = [
   {
     id: "harbour-point-deluxe",
+    photo: { src: "/images/offers/harbour-point-deluxe.jpg", alt: "Hotel bedroom with a wooden bed and teal pillows" },
     title: "Deluxe room with breakfast",
     merchant: "Harbour Point Hotel",
     category: "Travel",
@@ -40,6 +48,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: "coastline-villa",
+    photo: { src: "/images/offers/coastline-villa.jpg", alt: "White modern villa with a swimming pool" },
     title: "Beach villa, sleeps 6",
     merchant: "Coastline Stays",
     category: "Travel",
@@ -55,6 +64,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: "skyroute-abuja",
+    photo: { src: "/images/offers/skyroute-abuja.jpg", alt: "Airliner flying above the clouds" },
     title: "Lagos to Abuja return flight",
     merchant: "SkyRoute Airways",
     category: "Travel",
@@ -70,6 +80,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: "westair-accra",
+    photo: { src: "/images/offers/westair-accra.jpg", alt: "Airplane wing over white clouds" },
     title: "Lagos to Accra flight",
     merchant: "WestAir",
     category: "Travel",
@@ -85,6 +96,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: "cityride-airport",
+    photo: { src: "/images/offers/cityride-airport.jpg", alt: "Black luxury sedan parked on a street" },
     title: "Airport transfer",
     merchant: "CityRide",
     category: "Transport",
@@ -100,6 +112,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: "cityride-day",
+    photo: { src: "/images/offers/cityride-day.jpg", alt: "Inside a luxury car: steering wheel and dashboard" },
     title: "Car with driver, full day",
     merchant: "CityRide",
     category: "Transport",
@@ -115,6 +128,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: "eko-live-vip",
+    photo: { src: "/images/offers/eko-live-vip.jpg", alt: "Crowd in front of a lit concert stage" },
     title: "Afrobeats live, VIP",
     merchant: "Eko Live",
     category: "Entertainment",
@@ -130,6 +144,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: "screenhouse-premiere",
+    photo: { src: "/images/offers/screenhouse-premiere.jpg", alt: "Rows of red cinema seats" },
     title: "Cinema premiere for two",
     merchant: "Screenhouse",
     category: "Entertainment",
@@ -145,6 +160,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: "ember-salt-tasting",
+    photo: { src: "/images/offers/ember-salt-tasting.jpg", alt: "Plated dish at a fine-dining restaurant" },
     title: "Chef's tasting menu",
     merchant: "Ember & Salt",
     category: "Food",
@@ -160,6 +176,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: "oasis-spa-day",
+    photo: { src: "/images/offers/oasis-spa-day.jpg", alt: "Hot stone massage at a spa" },
     title: "Full spa day",
     merchant: "Oasis Spa",
     category: "Wellness",
@@ -175,6 +192,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: "greenhill-retreat",
+    photo: { src: "/images/offers/greenhill-retreat.jpg", alt: "Woman doing yoga at sunset" },
     title: "Yoga retreat weekend",
     merchant: "Greenhill Retreats",
     category: "Wellness",
@@ -190,6 +208,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: "lakeside-golf",
+    photo: { src: "/images/offers/lakeside-golf.jpg", alt: "Golf course seen from above" },
     title: "Golf day with caddie",
     merchant: "Lakeside Golf Club",
     category: "Sports",
@@ -205,6 +224,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: "stadium-premium",
+    photo: { src: "/images/offers/stadium-premium.jpg", alt: "Football stadium from the stands" },
     title: "Football match, premium seats",
     merchant: "Teslim Arena Tickets",
     category: "Sports",

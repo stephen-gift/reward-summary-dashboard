@@ -61,7 +61,7 @@ const OfferDetail = ({ id }: { id: string }) => {
 
       <Grid templateColumns={{ base: "1fr", lg: "minmax(0, 1.4fr) minmax(0, 1fr)" }} gap={{ base: 4, md: 5 }} alignItems="start">
         <Panel p={{ base: 3, md: 4 }}>
-          <OfferArt category={offer.category} size="lg" />
+          <OfferArt category={offer.category} offerId={offer.id} size="lg" priority />
           <Box px={{ base: 1, md: 2 }} pt={4} pb={2}>
             <Text fontSize="sm" color="muted">
               {offer.merchant}
