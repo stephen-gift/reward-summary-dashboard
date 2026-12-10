@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .coin { fill: #0F2A21; }
+    .dot { fill: #C8F169; }
+    @media (prefers-color-scheme: dark) {
+      .coin { fill: #C8F169; }
+      .dot { fill: #0F2A21; }
+    }
+  </style>
+  <circle class="coin" cx="16" cy="16" r="15.5" />
+  <circle class="dot" cx="16" cy="16" r="6.7" />
+</svg>
